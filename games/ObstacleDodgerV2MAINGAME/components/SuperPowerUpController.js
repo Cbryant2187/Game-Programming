@@ -10,14 +10,14 @@ class SuperPowerUpController extends Component{
         this.powerUpTime++
         this.acceptedTime = Math.random()
 
-        if(this.powerUpTime > 150){
+        if(this.powerUpTime > 135 - (Globals.difficulty * 5)){
             if (this.acceptedTime <= 0.1){
                 let newX = Math.floor(Math.random() * (-500 - 500 + 1)) + 500;
                 let newY = Math.floor(Math.random() * (-200 - 175 + 1)) + 175;
 
-                if (this.nextPowerUp <= 0.60){
+                if (this.nextPowerUp <= 0.50){
                     instantiate(new ClearBoardPowerUp(), new Vector2(newX, newY))
-                } else if (this.nextPowerUp > 0.60) {
+                } else if (this.nextPowerUp > 0.50) {
                     instantiate(new BoostPowerUp(), new Vector2(newX, newY))
                 }
 

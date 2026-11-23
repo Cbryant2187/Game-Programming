@@ -1,5 +1,7 @@
 class BTVerticalObstacleComponent extends Component{
+
     update(){
+        
         if(Globals.obY < 0){
             this.transform.position.y -= 4 + (Globals.difficulty / 2)
         } else {

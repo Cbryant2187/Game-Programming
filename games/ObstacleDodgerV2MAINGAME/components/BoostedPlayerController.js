@@ -3,10 +3,10 @@ class BoostedPlayerController extends Component{
     speed = 700
     warning = 0
     
-    start(){
-    }
-
     update(){
+        
+        this.timeLimit--
+
         if (Input.keysDown.includes("ArrowRight") || Input.keysDown.includes("KeyD"))
             this.transform.position.x = this.transform.position.x + Time.deltaTime * this.speed
 
@@ -42,9 +42,7 @@ class BoostedPlayerController extends Component{
             }
         }
 
-        this.timeLimit--
-
-        if (this.timeLimit <= 25){
+        if (this.timeLimit <= 35){
 
             if(this.warning > 2){
                 instantiate(new PlayerImitationObject, this.gameObject.transform.position.clone())

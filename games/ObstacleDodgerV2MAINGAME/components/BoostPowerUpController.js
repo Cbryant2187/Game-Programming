@@ -1,7 +1,8 @@
 class BoostPowerUpController extends Component{
+
     start(){
-        
     }
+    
     update(){
         const players = GameObject.findGameObjectsWithTag("Player")
 
