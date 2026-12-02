@@ -36,6 +36,7 @@
     <script src="../../engine/components/multiLineTextLabel.js"></script>
     <script src="../../engine/components/collider.js"></script>
     <script src="../../engine/components/rigidBody.js"></script>
+    <script src="../../engine/components/RectTransform.js"></script>
 
     <script src="./components/updateComponent.js"></script>
     <script src="./components/laserController.js"></script>
@@ -44,6 +45,8 @@
     <script src="./components/levelController.js"></script>
     <script src="./components/pointsController.js"></script>
     <script src="./components/sceneTimerController.js"></script>
+    <script src="./components/EnemyLaserController.js"></script>
+    <script src="./components/BehaviorTree.js"></script>
 
     <script src="./gameObjects/mainGameObject.js"></script>
     <script src="./gameObjects/laserGameObject.js"></script>
@@ -51,6 +54,7 @@
     <script src="./gameObjects/pointsGameObject.js"></script>
     <script src="./gameObjects/levelControllerGameObject.js"></script>
     <script src="./gameObjects/helperGameObject.js"></script>
+    <script src="./gameObjects/EnemyLaserGameObject.js"></script>
     
     <script src="./scenes/level01.js"></script>
     <script src="./scenes/level02.js"></script>
@@ -96,6 +100,9 @@
         console.assert(!Collisions.isCollisionPolygonPolygon(gameObject, two))
 
     </script>
+<script src="gameObjects/EnemyLaser.js"></script>
+<script src="components/EnemyLaserController.js"></script>
+<script src="components/BehaviorTree.js"></script>
 </body>
 
 </html>
