@@ -1,6 +1,6 @@
 class SquareController extends Component{
 
-  speed = 450
+  speed = 415
 
   start(){
     Globals.death = 0

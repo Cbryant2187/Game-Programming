@@ -1,10 +1,10 @@
 class RLHorizontalObstacleComponent extends Component{
-    speed = 5
+    speed = 3
     mega = 0
 
     start(){
         if (this.gameObject.tags.includes("Mega")){
-            this.speed = 4
+            this.speed = 2
             this.mega = 1
         }
     }

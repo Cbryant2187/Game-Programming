@@ -1,9 +1,10 @@
 class BTVerticalObstacleComponent extends Component{
-    speed = 4
+    speed = 2
     mega = 0
+
     start(){
         if (this.gameObject.tags.includes("Mega")){
-            this.speed = 3
+            this.speed = 1
             this.mega = 1
         }
     }
