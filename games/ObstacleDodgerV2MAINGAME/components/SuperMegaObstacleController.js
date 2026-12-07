@@ -30,7 +30,11 @@ class SuperMegaObstacleController extends Component{
 
             }
 
+            
+
+
             this.timeSinceLastOp = 0
+
         }
     }
 }
