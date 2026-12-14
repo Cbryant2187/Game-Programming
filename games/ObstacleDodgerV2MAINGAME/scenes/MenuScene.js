@@ -14,6 +14,18 @@ class MenuScene extends Scene{
         const difficulty2Text = new RectGameObject("WrappedText", [], "UI")
         const difficulty3Text = new RectGameObject("WrappedText", [], "UI")
 
+        const verText = new RectGameObject("text", [], "UI")
+
+        verText.addComponent(new TextLabel(), {fillstyle:"Black", text:"Version 1.00",
+            textAlign: "left", 
+            textBaseline: "middle",
+            font:"30px times"})
+
+        verText.transform.anchorMin = new Vector2(.05, .95)
+        verText.transform.anchorMax = new Vector2(.05, .95)
+        verText.transform.offsetLowerRight = new Vector2(1, 1)
+        verText.transform.useLetterBoxing = true
+
         menuText.addComponent(new TextLabel(), {fillStyle:"Black", text:"Obstacle Dodger",
             textAlign: "center", 
             textBaseline: "middle",
@@ -58,5 +70,6 @@ class MenuScene extends Scene{
         this.instantiate(difficulty1Text, new Vector2(960, 310))
         this.instantiate(difficulty2Text, new Vector2(960, 360))
         this.instantiate(difficulty3Text, new Vector2(960, 410))
+        this.instantiate(verText, new Vector2(0, 0))
     }
 }

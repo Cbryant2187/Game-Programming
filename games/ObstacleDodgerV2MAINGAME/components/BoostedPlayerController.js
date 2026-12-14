@@ -77,6 +77,12 @@ class BoostedPlayerController extends Component{
                 obstacle.destroy()
                 }
             }
+            const Mobstacles = GameObject.findGameObjectsWithTag("Mega")
+            for(const Mobstacle of Mobstacles){
+                if(Collisions.isCollisionPolygonPolygon(this.gameObject, Mobstacle)){
+                Mobstacle.destroy()
+                }
+            }
         }
 
         if (this.timeLimit <= 35){
