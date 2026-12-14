@@ -6,7 +6,7 @@ class SuperObstacleController extends Component{
     update(){
         this.timeSinceLastOp += 1
 
-        if(this.timeSinceLastOp > 15 - Globals.difficulty){
+        if(this.timeSinceLastOp > 30 - Globals.difficulty){
             this.progressOp = Math.random() * (-12 - 12) + 12
 
             if(Globals.obY < 0){

@@ -1,7 +1,7 @@
 class PlayerShieldObject extends GameObject{
     constructor(){
-        super("GameObject")
-        this.addComponent(new Polygon(), {fillStyle: "cyan", points:Assets.square})
-        this.transform.scale = new Vector2(15, 15)
+        super("GameObject", ["Shield"])
+        this.addComponent(new PlayerShieldPowerUpController())
+        this.transform.scale = new Vector2(17, 17)
     }
 }

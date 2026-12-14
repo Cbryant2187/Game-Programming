@@ -1,9 +1,18 @@
 class BoostedPlayerController extends Component{
-    timeLimit = 100
-    speed = 475
+    timeLimit = 180
+    speed = 500
     warning = 0
+    iframes = 0
     
+    start(){
+        Globals.shield = 0
+    }
+
     update(){
+
+        if(this.iframes > 0){
+            this.iframes--
+        }
 
         this.timeLimit--
 
@@ -27,18 +36,46 @@ class BoostedPlayerController extends Component{
                 let newY = Math.floor(Math.random() * (-200 - 175 + 1)) + 175;
                 instantiate(new ObjectiveGameObject(), new Vector2(newX, newY))
                 
-                Globals.points = Globals.points + 1
-                console.log(Globals.points)
+                if (Globals.levelTracker == 4){
+                    instantiate(new AttackObjectiveObject, this.gameObject.transform.position.clone())
+                    
+                } else {
+                    Globals.points = Globals.points + 1
+                    console.log(Globals.points)
+
+                }
 
                 objective.destroy()
             }
         }
 
-        const obstacles = GameObject.findGameObjectsWithTag("Obstacle")
-        for(const obstacle of obstacles){
-            if(Collisions.isCollisionPolygonPolygon(this.gameObject, obstacle)){
-                obstacle.destroy()
+    
+                
+        if(Globals.levelTracker == 4){
+            if(this.iframes == 0){
+                const bosses = GameObject.findGameObjectsWithTag("EvilSquare")
+                for(const boss of bosses){
+                    if(Collisions.isCollisionPolygonPolygon(this.gameObject, boss)){
+                        Globals.bossHealth--
+                        this.iframes = 25
+                    }
+                }
 
+                const obstacles = GameObject.findGameObjectsWithTag("Small")
+                for(const obstacle of obstacles){
+                    if(Collisions.isCollisionPolygonPolygon(this.gameObject, obstacle)){
+                        obstacle.destroy()
+                    }
+                }
+            }
+
+        } else {
+
+            const obstacles = GameObject.findGameObjectsWithTag("Small")
+            for(const obstacle of obstacles){
+                if(Collisions.isCollisionPolygonPolygon(this.gameObject, obstacle)){
+                obstacle.destroy()
+                }
             }
         }
 

@@ -8,6 +8,7 @@ class BTVerticalObstacleComponent extends Component{
             this.speed *= 0.75
             this.mega = true
         }
+        
     }
 
     update(){

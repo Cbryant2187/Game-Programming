@@ -1,24 +1,31 @@
 class PlayerController extends Component{
 
   speed = 415
+  iframes = 0
 
   start(){
-    Globals.death = 0
+    Globals.death = false
   }
 
   update(){
-      if (Input.keysDown.includes("ArrowRight") || Input.keysDown.includes("KeyD"))
-            this.transform.position.x = this.transform.position.x + Time.deltaTime * this.speed
+        console.log(Globals.shield)
+
+        if(this.iframes > 0){
+            this.iframes--
+        }
+
+        if (Input.keysDown.includes("ArrowRight") || Input.keysDown.includes("KeyD"))
+            this.transform.position.x += this.speed * Time.deltaTime
 
         if (Input.keysDown.includes("ArrowLeft") || Input.keysDown.includes("KeyA"))
-            this.transform.position.x = this.transform.position.x - Time.deltaTime * this.speed
+            this.transform.position.x -= this.speed * Time.deltaTime
 
 
         if (Input.keysDown.includes("ArrowUp") || Input.keysDown.includes("KeyW"))
-            this.transform.position.y = this.transform.position.y - Time.deltaTime * this.speed
+            this.transform.position.y -= this.speed * Time.deltaTime
 
         if (Input.keysDown.includes("ArrowDown") || Input.keysDown.includes("KeyS"))
-            this.transform.position.y = this.transform.position.y + Time.deltaTime * this.speed
+            this.transform.position.y += this.speed * Time.deltaTime
 
         const objectives = GameObject.findGameObjectsWithTag("Objective")
         for(const objective of objectives){
@@ -27,8 +34,14 @@ class PlayerController extends Component{
                 let newY = Math.floor(Math.random() * (-200 - 175 + 1)) + 175;
                 instantiate(new ObjectiveGameObject(), new Vector2(newX, newY))
                 
-                Globals.points = Globals.points + 1
+                if (Globals.levelTracker == 4){
+                    instantiate(new AttackObjectiveObject, this.gameObject.transform.position.clone())
+                    
+                } else {
+                    Globals.points = Globals.points + 1
                 console.log(Globals.points)
+
+                }
 
                 objective.destroy()
             }
@@ -38,8 +51,14 @@ class PlayerController extends Component{
         for(const obstacle of obstacles){
             if(Collisions.isCollisionPolygonPolygon(this.gameObject, obstacle)){
                 console.log("Collision")
-                Globals.death = Globals.death + 1
 
+                if (Globals.shield == 0 && this.iframes == 0){
+                    Globals.death = true
+                } else if (this.iframes == 0){
+                    Globals.shield--
+                    this.iframes = 15
+                
+                }
             }
         }
     }

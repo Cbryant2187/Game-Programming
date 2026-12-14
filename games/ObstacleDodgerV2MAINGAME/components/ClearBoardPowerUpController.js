@@ -8,11 +8,26 @@ class ClearBoardPowerUpController extends Component{
         for(const player of players){
             if(Collisions.isCollisionPolygonPolygon(this.gameObject, player)){
 
-                const obstacles = GameObject.findGameObjectsWithTag("Obstacle")
-                for(const obstacle of obstacles){
-                    obstacle.destroy()
-                    this.gameObject.destroy()
-                    
+                if(Globals.levelTracker == 4){
+                    const bosses = GameObject.findGameObjectsWithTag("EvilSquare")
+                    for(const boss of bosses){
+                        
+                        Globals.bossHealth--
+
+                    }
+
+                    const obstacles = GameObject.findGameObjectsWithTag("Small")
+                    for(const obstacle of obstacles){
+                        obstacle.destroy()
+                        this.gameObject.destroy()
+                    }
+
+                } else {
+                    const obstacles = GameObject.findGameObjectsWithTag("Obstacle")
+                    for(const obstacle of obstacles){
+                        obstacle.destroy()
+                        this.gameObject.destroy()
+                    }
                 }
             }
         }
