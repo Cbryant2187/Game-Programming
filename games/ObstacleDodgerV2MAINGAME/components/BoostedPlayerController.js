@@ -1,24 +1,24 @@
 class BoostedPlayerController extends Component{
     timeLimit = 100
-    speed = 700
+    speed = 475
     warning = 0
     
     update(){
-        
+
         this.timeLimit--
 
         if (Input.keysDown.includes("ArrowRight") || Input.keysDown.includes("KeyD"))
-            this.transform.position.x = this.transform.position.x + Time.deltaTime * this.speed
+            this.transform.position.x += Time.deltaTime * this.speed
 
         if (Input.keysDown.includes("ArrowLeft") || Input.keysDown.includes("KeyA"))
-            this.transform.position.x = this.transform.position.x - Time.deltaTime * this.speed
+            this.transform.position.x -= Time.deltaTime * this.speed
 
 
         if (Input.keysDown.includes("ArrowUp") || Input.keysDown.includes("KeyW"))
-            this.transform.position.y = this.transform.position.y - Time.deltaTime * this.speed
+            this.transform.position.y -= Time.deltaTime * this.speed
 
         if (Input.keysDown.includes("ArrowDown") || Input.keysDown.includes("KeyS"))
-            this.transform.position.y = this.transform.position.y + Time.deltaTime * this.speed
+            this.transform.position.y += Time.deltaTime * this.speed
 
         const objectives = GameObject.findGameObjectsWithTag("Objective")
         for(const objective of objectives){
@@ -51,7 +51,7 @@ class BoostedPlayerController extends Component{
                 this.warning++
             }
 
-            if( this.timeLimit <= 0){
+            if(this.timeLimit <= 0){
                 instantiate(new SquareGameObject, this.gameObject.transform.position.clone())
                 this.gameObject.destroy()
             }

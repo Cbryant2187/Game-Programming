@@ -19,5 +19,6 @@ class SceneManager{
                 SceneManager.currentScene.gameObjects.push(gameObject)
             }
         }
+
     }
 }

@@ -7,23 +7,54 @@ class MenuScene extends Scene{
         this.instantiate(new DifficultyTwoButton(), new Vector2(300, 50))
         this.instantiate(new DifficultyThreeButton(), new Vector2(300, 100))
 
+        const menuText = new RectGameObject("WrappedText", [], "UI")
+        const playText = new RectGameObject("WrappedText", [], "UI")
+
+        const difficulty1Text = new RectGameObject("WrappedText", [], "UI")
+        const difficulty2Text = new RectGameObject("WrappedText", [], "UI")
+        const difficulty3Text = new RectGameObject("WrappedText", [], "UI")
+
+        menuText.addComponent(new TextLabel(), {fillStyle:"Black", text:"Obstacle Dodger",
+            textAlign: "center", 
+            textBaseline: "middle",
+            font:"200px Times"})
+
+        menuText.transform.anchorMin = new Vector2(.5, .2)
+        menuText.transform.anchorMax = new Vector2(.5, .2)
+        menuText.transform.offsetLowerRight = new Vector2(1, 1)
+        menuText.transform.useLetterBoxing = true
         
-        let menuText = new GameObject("WrappedText", [], "UI")
-        let playText = new GameObject("WrappedText", [], "UI")
+        playText.addComponent(new TextLabel(), {fillStyle:"Black", text:"PLAY",
+            textAlign: "center", 
+            textBaseline: "middle",
+            font:"70px Times"})
 
-        let difficulty1Text = new GameObject("WrappedText", [], "UI")
-        let difficulty2Text = new GameObject("WrappedText", [], "UI")
-        let difficulty3Text = new GameObject("WrappedText", [], "UI")
+        playText.transform.anchorMin = new Vector2(.5, .75)
+        playText.transform.anchorMax = new Vector2(.5, .75)
+        playText.transform.offsetLowerRight = new Vector2(1, 1)
+        playText.transform.useLetterBoxing = true
 
-        menuText.addComponent(new TextLabel(), {fillStyle:"Black", text:"Obstacle Dodger", font:"120px Times"})
-        playText.addComponent(new TextLabel(), {fillStyle:"Black", text:"PLAY", font:"40px Times"})
+        difficulty1Text.addComponent(new TextLabel(), {fillStyle:"Black", text:"Difficulty I", font:"60px Times"})
+        difficulty2Text.addComponent(new TextLabel(), {fillStyle:"Black", text:"Difficulty II", font:"60px Times"})
+        difficulty3Text.addComponent(new TextLabel(), {fillStyle:"Black", text:"Difficulty III", font:"60px Times"})
+        
+        difficulty1Text.transform.anchorMin = new Vector2(.8, .515)
+        difficulty1Text.transform.anchorMax = new Vector2(.8, .515)
+        difficulty1Text.transform.offsetLowerRight = new Vector2(1, 1)
+        difficulty1Text.transform.useLetterBoxing = true
 
-        difficulty1Text.addComponent(new TextLabel(), {fillStyle:"Black", text:"Difficulty I", font:"30px Times"})
-        difficulty2Text.addComponent(new TextLabel(), {fillStyle:"Black", text:"Difficulty II", font:"30px Times"})
-        difficulty3Text.addComponent(new TextLabel(), {fillStyle:"Black", text:"Difficulty III", font:"30px Times"})
+        difficulty2Text.transform.anchorMin = new Vector2(.8, .60)
+        difficulty2Text.transform.anchorMax = new Vector2(.8, .60)
+        difficulty2Text.transform.offsetLowerRight = new Vector2(1, 1)
+        difficulty2Text.transform.useLetterBoxing = true
 
-        this.instantiate(menuText, new Vector2(230, 150))
-        this.instantiate(playText, new Vector2(590, 530))
+        difficulty3Text.transform.anchorMin = new Vector2(.8, .68)
+        difficulty3Text.transform.anchorMax = new Vector2(.8, .68)
+        difficulty3Text.transform.offsetLowerRight = new Vector2(1, 1)
+        difficulty3Text.transform.useLetterBoxing = true
+
+        this.instantiate(menuText)
+        this.instantiate(playText)
         this.instantiate(difficulty1Text, new Vector2(960, 310))
         this.instantiate(difficulty2Text, new Vector2(960, 360))
         this.instantiate(difficulty3Text, new Vector2(960, 410))

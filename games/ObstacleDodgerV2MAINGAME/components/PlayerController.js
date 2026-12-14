@@ -1,4 +1,4 @@
-class SquareController extends Component{
+class PlayerController extends Component{
 
   speed = 415
 

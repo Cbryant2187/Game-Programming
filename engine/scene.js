@@ -13,9 +13,11 @@ class Scene {
 
     /**
      * Create a new game object in this scene
-     * @param {GameObject} gameObject The game object to add
+     * @template {GameObject} T
+     * @param {T} gameObject The game object to add
      * @param {Vector2} position The position of the game object
      * @param {Number} rotation The rotation of the game object
+     * @returns {T} The game object that was passed in
      */
     instantiate(gameObject, position = new Vector2(0, 0), rotation = 0) {
         this.gameObjects.push(gameObject)
@@ -38,9 +40,10 @@ class Scene {
      */
     update() {
 
-        for (const gameObject of this.gameObjects) {
-            gameObject.broadcastMessage("fixedUpdate")
-        }
+        // for (const gameObject of this.gameObjects) {
+        //     gameObject.broadcastMessage("fixedUpdate")
+        // }
+        this.gameObjects.forEach(go=>go.broadcastMessage("fixedUpdate"))
 
 
         //Collision
@@ -76,11 +79,9 @@ class Scene {
                 const one = collidable[i]
                 const two = collidable[j]
 
-                if(Engine.collisionLayers.length > 0 && !Engine.collisionLayers.some(pair=>(pair[0] == one.layer && pair[1] == two.layer || pair[0] == two.layer && pair[1] == one.layer))){
+                //Continue if they are not in my collision layers list
+                if(Engine.collisionLayers.length > 0 && !Engine.collisionLayers.some(pair=>(pair[0] == one.layer && pair[1] == two.layer)||(pair[0] == two.layer && pair[1] == one.layer)))
                     continue
-                }
-                    
-
                 if (!one.getComponent(RigidBody) && !two.getComponent(RigidBody))
                     continue
 
@@ -114,9 +115,10 @@ class Scene {
 
 
 
-        for (const gameObject of this.gameObjects) {
-            gameObject.update()
-        }
+        // for (const gameObject of this.gameObjects) {
+        //     gameObject.update()
+        // }
+        this.gameObjects.forEach(go=>go.update())
 
         let temp = []
         for (const gameObject of this.gameObjects) {

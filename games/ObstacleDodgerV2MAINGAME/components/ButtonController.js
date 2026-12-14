@@ -16,8 +16,7 @@ class ButtonController extends Component{
 
                 if (this.gameObject.tags.includes("DiffOne")){
                     Globals.difficulty = 1
-                } else 
-                    if (this.gameObject.tags.includes("DiffTwo")){
+                } else if (this.gameObject.tags.includes("DiffTwo")){
                         Globals.difficulty = 2
                 } else {
                     Globals.difficulty = 3

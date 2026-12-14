@@ -1,6 +1,6 @@
 class Input {
     /**
-     * @type{string[]}
+     * @type{string[]} A list of the keys that are currently pressed
      */
     static keysDown = []
 
@@ -17,13 +17,14 @@ class Input {
     static mouseDelta
 
     static mousemove(event){
-        if (Input.mousePosition){
+        if(Input.mousePosition){
             Input.mousePositionLastFrame = Input.mousePosition
         }
         Input.mousePosition = new Vector2(event.clientX, event.clientY)
         if(Input.mousePositionLastFrame){
             Input.mouseDelta = Input.mousePosition.minus(Input.mousePositionLastFrame)
         }
+
     }
 
 
@@ -37,6 +38,7 @@ class Input {
     static mouseup(event) {
         let index = Input.mouseButtonsDown.indexOf(event.button)
 
+        //Remove the key from the array using the split command
         Input.mouseButtonsDown.splice(index, 1)
 
         Input.mouseButtonsUpThisFrame.push(event.button)
@@ -45,9 +47,11 @@ class Input {
 
     /**
      * 
-     * @param {KeyboardEvent} event
+     * @param {KeyboardEvent} event Event details for the keydown event
      */
     static keydown(event) {
+        //Don't add the key to our list of keys if it is already there
+        //Note that we grab event.code
         if (!Input.keysDown.includes(event.code)) {
             Input.keysDown.push(event.code)
             Input.keysDownThisFrame.push(event.code)
@@ -56,12 +60,16 @@ class Input {
 
     /**
      * 
-     * @param {KeyboardEvent} event
+     * @param {KeyboardEvent} event Event details for the keyup event
      */
     static keyup(event) {
-        
+        //Remove a key code from the list of codes
+        //In JS, you have to find the index and then remove it from the array
+
+        //Get the index of the key
         let index = Input.keysDown.indexOf(event.code)
 
+        //Remove the key from the array using the split command
         Input.keysDown.splice(index, 1)
 
         Input.keysUpThisFrame.push(event.code)

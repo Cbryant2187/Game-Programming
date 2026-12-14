@@ -11,9 +11,9 @@ class RLHorizontalObstacleComponent extends Component{
 
     update(){
         if(Globals.obX < 0){
-            this.transform.position.x -= this.speed + (Globals.difficulty / 2)
+            this.transform.position.x -= this.speed + (Globals.difficulty / 2) * Time.deltaTime
         } else {
-            this.transform.position.x += this.speed + (Globals.difficulty / 2)
+            this.transform.position.x += this.speed + (Globals.difficulty / 2) * Time.deltaTime
         }
 
         if(this.transform.position.x > 675 || this.transform.position.x < -675){

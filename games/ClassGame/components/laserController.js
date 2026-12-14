@@ -6,6 +6,8 @@ class LaserController extends Component {
             this.gameObject.destroy()
         }
 
+        //Collision Check
+       
         let myPosition = this.transform.position
         let enemyGameObjects = GameObject.findGameObjectsWithTag("Enemy")
         for (const enemyGameObject of enemyGameObjects) {
@@ -23,5 +25,6 @@ class LaserController extends Component {
                 }
             }
         }
+
     }
 }

@@ -2,20 +2,22 @@ class BTDoNothing{
     update(gameObject){
         return BehaviorTree.RUNNING
     }
+    reset(){}
 }
 
 class BTFire{
     update(gameObject){
-        instantiate(new EnemyLaserGameObject(), gameObject.transform.clone())
+        instantiate(new EnemyLaserGameObject(), gameObject.transform.position.clone())
         return BehaviorTree.SUCCEEDED
     }
+    reset(){}
 }
 
 class BTMove{
     constructor(speed, duration){
         this.speed = speed
         this.duration = duration
-        this.startTime = Time.time
+        this.reset()
     }
     update(gameObject){
         if(Time.time > this.startTime + this.duration){
@@ -23,12 +25,14 @@ class BTMove{
         }
         //else
         gameObject.transform.position.x += this.speed * Time.deltaTime
-        return BehaviorTree.RUNNING
+        return BehaviorTree.RUNNING    
     }
     reset(){
-        this.startTime = Time.deltaTime
+        this.startTime = Time.time
     }
 }
+
+
 
 class EnemyGameObject extends GameObject{
     constructor(){
@@ -39,8 +43,16 @@ class EnemyGameObject extends GameObject{
         this.addComponent(new Collider())
 
         const behaviorTree = new BehaviorTree()
+        //Build a tree
+        //behaviorTree.root = new BTFire()
+        //behaviorTree.root = new BTMove(-100, 2)
+        //behaviorTree.root = new BTMove(100, 2)
 
-        behaviorTree.root = new BTDoNothing
+        const sequence = new BTSequence([new BTMove(-100, 2), new BTMove(100, 2)])
+        const fireSequence = new BTSequence([new BTWait(1.25), new BTFire()])
+
+
+        behaviorTree.root = new BTParallel([sequence, fireSequence])
         this.addComponent(behaviorTree)
     }
 }
