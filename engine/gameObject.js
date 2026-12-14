@@ -99,8 +99,7 @@ class GameObject {
 
                 this.transform.position = new Vector2((upperLeft.x + lowerRight.x) / 2, (upperLeft.y + lowerRight.y) / 2)
                 this.transform.scale = new Vector2((lowerRight.x - upperLeft.x) / 2, (lowerRight.y - upperLeft.y) / 2)
-            }
-           else{
+            } else {
                 const width = Engine.canvas.width - Engine.letterBoxingWidth
                 const height = Engine.canvas.height - Engine.letterBoxingHeight
 

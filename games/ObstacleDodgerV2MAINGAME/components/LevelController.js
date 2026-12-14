@@ -9,6 +9,7 @@ class LevelController extends Component{
                 SceneManager.loadScene(Scene2)
                 Globals.levelTracker = Globals.levelTracker + 1
                 Globals.points = 0
+                Globals.verticalSwerve = 1
             }
 
         } else if (Globals.levelTracker == 1){
@@ -16,12 +17,14 @@ class LevelController extends Component{
                 Globals.levelTracker = Globals.levelTracker + 1
                 SceneManager.loadScene(Scene3)
                 Globals.points = 0
+                Globals.verticalSwerve = 1
             }
         } else if (Globals.levelTracker == 2){
             if(Globals.points > (Globals.difficulty * 2) + 1){
                 Globals.levelTracker = Globals.levelTracker + 1
                 SceneManager.loadScene(Scene4)
                 Globals.points = 0
+                Globals.verticalSwerve = 1
             }
         } else if (Globals.levelTracker == 3){
             if(Globals.points > (Globals.difficulty * 2.5) + 1){
@@ -29,6 +32,7 @@ class LevelController extends Component{
                 SceneManager.loadScene(WinScene)
                 Globals.points = 0
                 Globals.levelTracker = 0
+                Globals.verticalSwerve = 1
             }
         }
 
@@ -36,6 +40,7 @@ class LevelController extends Component{
             SceneManager.loadScene(GameOverScene)
             Globals.points = 0
             Globals.levelTracker = 0
+            Globals.verticalSwerve = 1
         }
     }
 }

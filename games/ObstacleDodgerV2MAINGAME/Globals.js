@@ -6,4 +6,6 @@ class Globals{
 
     static obX = 0
     static obY = 0
+    static verticalSwerve = 1
+    static horizontalSwerve = 1
 }
