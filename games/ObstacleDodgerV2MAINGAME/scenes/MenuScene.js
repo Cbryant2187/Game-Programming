@@ -16,11 +16,11 @@ class MenuScene extends Scene{
 
         const verText = new RectGameObject("text", [], "UI")
 
-        verText.addComponent(new TextLabel(), {fillstyle:"Black", text:"Version 1.00",
+        verText.addComponent(new TextLabel(), {fillstyle:"Black", text:"Version 1.03   *if the game seems sluggish (clearly not at 60fps), check to make sure you're computer isn't in any battery saving mode.",
             textAlign: "left", 
             textBaseline: "middle",
-            font:"30px times"})
-
+            font:"25px times"})
+        
         verText.transform.anchorMin = new Vector2(.05, .95)
         verText.transform.anchorMax = new Vector2(.05, .95)
         verText.transform.offsetLowerRight = new Vector2(1, 1)
